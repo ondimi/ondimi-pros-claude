@@ -34,16 +34,20 @@ technicians' names). Only the owner manages the team.
    with `action=remove` and `email`. Then offer to reassign their
    appointments.
 5. **Put a technician on an appointment.** Find the customer
-   (`customers_find` with `search`), then `appointment_update` with
-   `customer_id`, `action=assign_technician` and `technician` set to the
-   technician's name, as listed in `technicians`. Use "" as the name to
-   take the technician off. This sends the customer nothing.
+   (`customers_find` with `search`: the last name alone first), then
+   `appointment_update` with `customer_id`, `action=assign_technician` and
+   `technician` set to the technician's name, as listed in `technicians`.
+   Use "" as the name to take the technician off. This sends the customer
+   nothing.
 
 ## Watch for
 
 - **Which technician.** With more than one technician and none named, ask by
-  name: "Ben or Mike?" If a name is not recognised or fits two people, the
-  tool lists the names; ask which.
+  name: "Ben or Mike?" If `appointment_update` refuses the name
+  (`technician_not_found`, `technician_ambiguous`), the message lists the
+  names. A first name that several technicians share is never picked for
+  you: use the full name. If two technicians have the same full name, change
+  one of the names first (step 3), then use that name.
 - **What the owner cannot do here:** edit or remove their own account, make
   someone else an owner, or use an email that another account already has.
   The tool refuses each with a plain reason; pass it on.

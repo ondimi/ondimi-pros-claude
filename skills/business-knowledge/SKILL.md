@@ -19,19 +19,20 @@ customer hears from that moment, so the owner sees the wording first.
    fact in the closest topic under a clear heading.
 3. Write the new text with the owner's exact facts: services, areas, hours,
    policies, how to prepare. Keep everything already in the topic that is
-   still true, because the update replaces the whole `text`. Keep it short
-   and factual; the AI quotes from it. A topic holds at most 1000 characters
-   and 500 words.
+   still true, because the update replaces the whole `text` and the old text
+   is not kept. Keep it short and factual; the AI quotes from it. A topic
+   holds at most 1000 characters and 500 words.
 4. Show the owner the text as it is now and as it will be, and get a yes.
 5. Call `knowledge_topic_update` with `topic` (the topic's name) and `text`.
    Read back what was saved from the result.
-6. For business facts, call `business_info`. It holds the name, phone,
-   email, address, website, business hours, time zone, language, and the
-   facts customers ask about: `service_area`, `membership_name` and the
-   membership's details, `financing_offer`, `warranty_terms`,
-   `emergency_fee`, `review_link`, and whether the thank-you text after an
-   appointment is on. Change them with `business_info_update`, sending only
-   the fields that change, after reading the change back.
+6. For business facts, call `business_info`. It holds `business_name`,
+   `phone`, `email`, the address, `website`, `business_hours`, `time_zone`,
+   `language`, and the facts customers ask about that this business has:
+   `service_area`, `membership_name`, `membership_price`,
+   `membership_perks`, `financing_offer`, `warranty_terms`, `emergency_fee`,
+   `review_link`, and whether the thank-you text after an appointment is on
+   (`thank_you_text_on`). Change them with `business_info_update`, sending
+   only the fields that change, after reading the change back.
 
 ## Before you start
 
@@ -46,10 +47,12 @@ customer hears from that moment, so the owner sees the wording first.
 - **Prices, fees and promises.** Use the owner's exact numbers and wording.
   If a price or a fee is missing, ask for it or leave it out. Never fill one
   in, round it, or copy one from another business.
-- **Topic not found.** If the `topic` name does not match, the tool lists
-  the topic names; pick from that list with the owner.
-- **Too long.** If the text is over the limit, shorten it with the owner
-  rather than cutting it yourself.
+- **Topic not found.** If `knowledge_topic_update` answers `unknown_topic`,
+  the message lists the topic names; pick from that list with the owner.
+- **Too long.** If the text is over the limit (`too_long`), shorten it with
+  the owner rather than cutting it yourself.
+- **A fact this business does not have.** `business_info_update` refuses it
+  (`not_available`) and saves nothing. Put the fact in a topic instead.
 - **Something customers should hear now.** A topic only answers customers
   who ask. To tell one customer about a change, send a text with the
   `customers` skill.

@@ -64,14 +64,30 @@ instructions plus a connector entry.
   in to, and only what your role allows. An owner can use everything, the
   office works with customers and appointments, and a technician sees only
   the appointments assigned to them.
-- **Nothing reaches a customer until you say yes.** Claude reads a booking,
-  a move, a cancellation or a text back to you and waits for your yes.
+- **Claude asks before it books, moves, cancels or texts.** onDimi tells
+  every connected assistant to read a booking, a move, a cancellation or a
+  text back to you first, and this plugin's skills spell that out step by
+  step, with the full date and its weekday. onDimi itself turns down a
+  booking whose date and weekday do not match. A booking or a text reaches a
+  real customer, so read what Claude says back before you say yes.
 - **How to disconnect.** Remove the connector under Customize → Connectors in
   Claude at any time. Changing your onDimi password also disconnects every
   assistant you connected, and so does being removed from the team.
 
 onDimi's [Privacy Policy](https://pros.ondimi.com/privacy/) and
 [Terms](https://pros.ondimi.com/terms/) apply.
+
+## For maintainers
+
+The `skills/` folder is kept byte-identical to the one in the ChatGPT plugin
+(`ondimi-pros-chatgpt`), which also holds the checker. After any change run
+it on this plugin too:
+
+```
+python ../ondimi-pros-chatgpt/scripts/check_skills.py skills commands
+diff -r skills ../ondimi-pros-chatgpt/skills
+claude plugin validate .
+```
 
 ## Support
 
