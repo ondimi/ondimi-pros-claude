@@ -49,8 +49,10 @@ customer hears from that moment, so the owner sees the wording first.
   in, round it, or copy one from another business.
 - **Topic not found.** If `knowledge_topic_update` answers `unknown_topic`,
   the message lists the topic names; pick from that list with the owner.
-- **Too long.** If the text is over the limit (`too_long`), shorten it with
-  the owner rather than cutting it yourself.
+- **Too long.** Over 500 words, `knowledge_topic_update` answers
+  `too_long`; over 1000 characters it is refused with a plain message.
+  Nothing is saved either way: shorten it with the owner rather than cutting
+  it yourself.
 - **A fact this business does not have.** `business_info_update` refuses it
   (`not_available`) and saves nothing. Put the fact in a topic instead.
 - **Something customers should hear now.** A topic only answers customers

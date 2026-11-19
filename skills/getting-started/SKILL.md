@@ -32,7 +32,9 @@ the technicians run that by asking in plain words.
 
 Go through these a few questions at a time. Use the owner's exact words and
 numbers; ask when something is missing. Read each change back and get a yes
-before saving. Nothing in setup texts or emails a customer.
+before saving. Nothing is sent at the moment of a change, but changing
+messaging hours or scheduling rules changes when and what customers are sent
+later: say so in the read-back.
 
 1. **Business info.** `business_info` shows `business_name`, `phone`,
    `email`, `address`, `city`, `state`, `zip_code`, `website`,

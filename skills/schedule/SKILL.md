@@ -22,6 +22,8 @@ to state numbers that match the rows shown.
      go down to the first Monday after today and take the Thursday from
      there. On a Sunday, ask which of the two Thursdays, giving both dates.
    - "This week" is today through the coming Sunday, read from the entries.
+   - A date and a weekday that disagree ("Friday the 19th" when `calendar`
+     shows the 19th is a Thursday): do not pick one; ask which is meant.
 2. Call `schedule` with `date_from` and `date_to` (both YYYY-MM-DD; the same
    date for one day). With no dates it covers today through the next 6 days;
    the longest range is 62 days. Narrow it when asked:
@@ -69,7 +71,10 @@ and `part` (any, morning or afternoon). List the `display` of each row in
 `times`. A range of one or two days lists every open start time (up to
 `limit`, at most 30). A longer range lists at most two times a day, 8 in all
 unless `limit` asks for more. When `more_times` is true, open times were
-left out: say so and ask for one day, or for the morning or the afternoon.
+left out. For one or two days, `open_ranges` then gives every open
+stretch (a start every `start_every_minutes` minutes from
+`first_start_time` to `last_start_time`): say those stretches. For a longer
+range, ask for one day, or for the morning or the afternoon.
 When scheduling is off it returns a `message` and no times; pass that on.
 
 ## Watch for

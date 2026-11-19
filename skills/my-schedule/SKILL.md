@@ -24,6 +24,8 @@ office.
    - "Next Thursday" is the Thursday of the following Monday-to-Sunday week:
      go down to the first Monday after today and take the Thursday from
      there. On a Sunday, ask which of the two Thursdays, giving both dates.
+   - A date and a weekday that disagree ("Friday the 19th" when `calendar`
+     shows the 19th is a Thursday): do not pick one; ask which is meant.
 3. Call `my_schedule` with `date_from` and `date_to` (both YYYY-MM-DD; the
    same date for one day). With no dates it covers today through the next 13
    days; the longest range is 62 days. It returns `count` and

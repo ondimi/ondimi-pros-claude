@@ -39,19 +39,24 @@ and says yes first.
    `appointment_book` with `customer_id`, `date` and `weekday` (always
    both), `start_time`, and `tell_customer=false` only for a quiet change.
    Report `result` (moved; updated when only the service or the length
-   changed), the new `display`, `freed` (the time that opened up),
-   `customer_told` (when it is false, the reason is in `note`) and
-   `messages_planned`.
+   changed), the new `display`, `freed` (the time that opened up, when there
+   is one), `customer_told` (when it is false, give the reason: the `note`
+   when there is one; with no `note`, the message was skipped as asked) and
+   `messages_planned`. While `texting.status` is not "connected", say again
+   that no text went out, whatever `customer_told` says.
 2. **Cancel.** Read back who and when (full date, weekday and time), ask
    whether the customer should be told, and get a yes. Then
    `appointment_cancel` with `customer_id` (and `tell_customer=false` to
-   cancel without a message). Report `result`, the `freed` time and
-   `customer_told`. The reminders are cleared.
+   cancel without a message). Report `result`, the `freed` time,
+   `customer_told` and, when there is one, the `note` that says why no
+   message goes out. The reminders are cleared.
 3. **The customer asked for another time** (`status` Requested or Reschedule
    requested, with `asked_for`). Tell the user what was asked. Approving
    books that time and sends the customer a real booked or moved text or
-   email, unless the appointment already had that time. Read that back with
-   the full date, weekday and time, and get a yes. Then `appointment_update`
+   email, unless the appointment already had that time. A request on top of
+   an appointment that is done, no-show or cancelled books a new one
+   (`result` booked, the service's usual length). Read that back with the
+   full date, weekday and time, and get a yes. Then `appointment_update`
    with `customer_id` and `action=approve_requested_time`, and report
    `customer_told`, `note` and `messages_planned`. To turn the request down
    instead, `action=keep_current_time`. To offer a third time, move it as

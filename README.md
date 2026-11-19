@@ -36,7 +36,9 @@ appointments at a customer's home.
    app.ondimi.com/pros/signup.
 3. Ask Claude "Let's set up my business." Claude goes through your business
    info, scheduling rules, messaging hours and the topics your customers get
-   answers from. Setting up texts no customer.
+   answers from. Nothing is sent to a customer at the moment of a change;
+   changing messaging hours or scheduling rules changes when and what
+   customers are sent later.
 
 ## What's included
 

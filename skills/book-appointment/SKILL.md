@@ -25,7 +25,8 @@ booked.
    skill) only after the last name alone finds no one. If the customer has an
    open appointment, a booking moves it: say so and use the `move-or-cancel`
    skill. An appointment that is Done, No-show or Cancelled is history: the
-   customer gets a new one.
+   customer gets a new one (booked as new, with a service and no old
+   notes), also when a request from the customer sits on top of it.
 3. **Service.** One of the names in `services`; ask when the user did not
    say, or it could be two of them. A new appointment needs one. Pass
    `duration_minutes` only for a length different from the service's
@@ -46,7 +47,10 @@ booked.
    one day), `service`, `customer_id` and `part` (morning or afternoon), and
    offer the `display` of the rows in `times`. One or two days list every
    open time; a longer range lists two a day. `more_times` true means times
-   were left out: ask for one day. Never guess a time.
+   were left out. For one or two days, `open_ranges` then gives every open
+   stretch: a start every `start_every_minutes` minutes from
+   `first_start_time` to `last_start_time`; offer from those. For a longer
+   range, ask for one day. Never guess a time.
 6. **Technician.** With more than one name in `technicians` and none said,
    ask: "Ben or Mike?" With exactly one, use it. With none, leave
    `technician` out.
@@ -63,8 +67,11 @@ booked.
    `tell_customer=false` only when the user said to skip the booked message.
 9. **Report from the result,** not from memory: `result` (booked, moved,
    updated or unchanged), the appointment's `display`, `customer_told` (when
-   it is false, give the reason from `note`), and the reminders in
-   `messages_planned` with when each goes out.
+   it is false, give the reason: the `note` when there is one, such as "the
+   customer has no mobile number"; with no `note`, the booked message was
+   skipped as asked), and the reminders in `messages_planned` with when each
+   goes out. While `texting.status` is not "connected", say again that no
+   text went out, whatever `customer_told` says (true then means an email).
 
 ## Watch for
 
@@ -73,9 +80,13 @@ booked.
   which date they mean. If `appointment_book` answers
   `date_weekday_mismatch`, nothing was booked: offer the dates its message
   names (they are also in `dates`) and ask.
-- **A date past the end of `calendar`.** Call `appointment_free_times` for
-  that one day and take the `weekday` from a row. No rows: ask the user for
-  the weekday. Still pass both to `appointment_book`.
+- **A date past the end of `calendar`.** If the user named the weekday
+  too, pass the date and that weekday as given; if a row for that day shows
+  another weekday, or `appointment_book` answers `date_weekday_mismatch`, do
+  not pick one: ask which date they mean. With no weekday from the user,
+  call `appointment_free_times` for that one day and take the `weekday` from
+  a row. No rows: ask the user for the weekday. Still pass both to
+  `appointment_book`.
 - **`date_in_past`.** `appointment_book` gives today's date in the message;
   say it and ask again.
 - **`service_needed` or `unknown_service`.** `appointment_book` lists the
@@ -96,7 +107,9 @@ booked.
   `scheduling_on=true`, after a yes.
 - **A customer who must not be texted at all.** Switch texts off first with
   `customer_update` (`contact_by` with `text` false; the `customers` skill),
-  then book. Texts can be switched back on only in the onDimi Pros app.
+  then book. After that, texts come back on only when the customer replies
+  START to the business number, or when the office changes it in the onDimi
+  Pros app.
 
 ## Never
 
