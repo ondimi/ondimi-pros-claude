@@ -1,0 +1,81 @@
+# onDimi Pros for Claude
+
+Run your home-service office by talking to Claude. onDimi Pros texts your own
+customers to confirm their appointment, remind them before it and move it
+when plans change, and hands your office the short list of customers who need
+a person. This plugin connects Claude to your onDimi Pros business and
+teaches Claude how your office works, so it books the right customer on the
+right day the first time.
+
+It is for the people who run the business: the owner, the office staff and
+the technicians. HVAC first; it works the same for any trade that books
+appointments at a customer's home.
+
+## What you can ask
+
+- "What's on the schedule today?" or "Who hasn't confirmed for tomorrow?":
+  the appointments in time order, with counts that match the list.
+- "Book Mrs. Garcia for a tune-up Friday at 2 with Mike": Claude finds the
+  customer, says the date back with its weekday, and books it after you say
+  yes. The customer gets a text with the time.
+- "Move the Johnson appointment to Tuesday morning": Claude offers the times
+  that are free, and asks whether to tell the customer or change it quietly.
+- "What needs the office?": who is waiting on you, why, and what they asked
+  for, urgent first.
+- "Add that we don't service window units": your customers get that answer
+  from then on.
+- A technician: "What's my day look like?", "Add a note to the Garcia job",
+  "I'm done at the Johnsons".
+
+## Getting started
+
+1. Add the plugin, then connect **onDimi Pros** from the plugin's Connectors
+   tab.
+2. Sign in with your onDimi Pros account (the email and password you use at
+   app.ondimi.com). New to onDimi Pros? Sign up first at
+   app.ondimi.com/pros/signup.
+3. Ask Claude "Let's set up my business." Claude goes through your business
+   info, scheduling rules, messaging hours and the topics your customers get
+   answers from. Setting up texts no customer.
+
+## What's included
+
+- **Connector:** `https://api.ondimi.com/pros/mcp`, the onDimi Pros tools
+  (your business, customers, appointments, the Needs office list, the team
+  and what your customers are told).
+- **Skills:** getting started, booking an appointment, moving or cancelling
+  one, the schedule, the Needs office list, customers, the team, what your
+  customers are told, and a technician's own schedule.
+- **Commands:** `/ondimi-pros:setup`, `/ondimi-pros:today`,
+  `/ondimi-pros:book`, `/ondimi-pros:needs-office`.
+
+## Data and privacy
+
+The plugin itself stores nothing and runs no code on your computer; it is
+instructions plus a connector entry.
+
+- **What is sent, and where.** When you use the connector, Claude sends your
+  requests to onDimi at `api.ondimi.com` over HTTPS, signed in as you. onDimi
+  sends back your own business's data: business info and rules, customer
+  names, phone numbers, emails and addresses, appointments, notes, and the
+  texts between your business and your customers. That data becomes part of
+  your conversation with Claude.
+- **One business only.** A connection can see only the business you signed
+  in to, and only what your role allows. An owner can use everything, the
+  office works with customers and appointments, and a technician sees only
+  the appointments assigned to them.
+- **Nothing reaches a customer until you say yes.** Claude reads a booking,
+  a move, a cancellation or a text back to you and waits for your yes.
+- **How to disconnect.** Remove the connector under Customize → Connectors in
+  Claude at any time. Changing your onDimi password also disconnects every
+  assistant you connected, and so does being removed from the team.
+
+onDimi's [Privacy Policy](https://pros.ondimi.com/privacy/) and
+[Terms](https://pros.ondimi.com/terms/) apply.
+
+## Support
+
+Email [support@ondimi.com](mailto:support@ondimi.com), call 469-927-6386
+(Monday to Friday, 9 AM to 5 PM Central), or go to
+[pros.ondimi.com/contact](https://pros.ondimi.com/contact/). onDimi is in
+Little Elm, Texas.

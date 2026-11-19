@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ondimi-pros": {
+      "type": "http",
+      "url": "https://api.ondimi.com/pros/mcp"
+    }
+  }
+}

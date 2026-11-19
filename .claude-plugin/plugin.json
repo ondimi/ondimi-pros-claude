@@ -1,0 +1,26 @@
+{
+  "name": "ondimi-pros",
+  "displayName": "onDimi Pros",
+  "version": "1.0.0",
+  "description": "Run your home-service office from Claude: see today's schedule, book, move and cancel appointments, look up customers, work the Needs office list and keep what your customers are told up to date, through onDimi Pros.",
+  "author": {
+    "name": "onDimi",
+    "email": "support@ondimi.com",
+    "url": "https://pros.ondimi.com"
+  },
+  "homepage": "https://pros.ondimi.com/connect-your-ai/",
+  "repository": "https://github.com/ondimi/ondimi-pros-claude",
+  "license": "MIT",
+  "keywords": [
+    "hvac",
+    "home services",
+    "appointments",
+    "scheduling",
+    "customers",
+    "field service"
+  ],
+  "privacyPolicyUrl": "https://pros.ondimi.com/privacy/",
+  "documentationUrl": "https://pros.ondimi.com/connect-your-ai/claude/",
+  "supportUrl": "https://pros.ondimi.com/contact/",
+  "termsOfServiceUrl": "https://pros.ondimi.com/terms/"
+}
