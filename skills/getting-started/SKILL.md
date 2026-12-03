@@ -83,12 +83,12 @@ later: say so in the read-back.
 4. **What customers are told.** `knowledge_topics` lists the topics the AI
    answers customers from. Fill the empty ones with the `business-knowledge`
    skill.
-5. **Team.** `team_list` shows who is on the team. Invite office staff and
-   technicians with the `team` skill.
+5. **Services and team.** Use the `services` skill for what customers can
+   book, and the `team` skill to invite people and keep licenses current.
 6. **Texting.** `texting.status` in `business_profile` is "connected" or
    "being set up". While it is being set up, onDimi is still registering the
-   business's texting number and no text can go out yet. Say so; there is
-   nothing to change here.
+   business's texting number and no text can go out yet. Say so; the
+   `billing-and-number` skill shows the number and the subscription.
 
 ## What to tell a user who asks "what can you do?"
 
@@ -99,7 +99,7 @@ Keep it short, and only what their role allows:
 - Work the Needs office list: approve the time a customer asked for, reply,
   mark it handled.
 - Find, add and update customers, and text one from the business number.
-- Keep what customers are told up to date: hours, services, policies.
+- Keep services, hours and policies current; check the subscription.
 - For a technician: their own schedule, job notes and marking a job done.
 
 ## Watch for

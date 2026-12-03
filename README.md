@@ -24,6 +24,14 @@ appointments at a customer's home.
   for, urgent first.
 - "Add that we don't service window units": your customers get that answer
   from then on.
+- "Add a duct cleaning service, 90 minutes": Claude reads it back and adds
+  it after you say yes.
+- "Who on the team is certified?" or "Update Jake's license, it expires
+  March 31."
+- The owner: "Is my subscription active? When do my free months end?" or
+  "Is my business number ready?" Claude tells you where they stand; paying
+  and getting a number are done in the onDimi Pros app (Office > Billing
+  and Office > Your business number), never in Claude.
 - A technician: "What's my day look like?", "Add a note to the Garcia job",
   "I'm done at the Johnsons".
 
@@ -44,12 +52,16 @@ appointments at a customer's home.
 
 - **Connector:** `https://api.ondimi.com/pros/mcp`, the onDimi Pros tools
   (your business, customers, appointments, the Needs office list, the team
-  and what your customers are told).
+  and their licenses, services, what your customers are told, and the
+  status of your subscription and business number). The owner's tool list
+  has 30 tools, the office's 21 and a technician's 3.
 - **Skills:** getting started, booking an appointment, moving or cancelling
-  one, the schedule, the Needs office list, customers, the team, what your
-  customers are told, and a technician's own schedule.
+  one, the schedule, the Needs office list, customers, the team (with
+  licenses and certification), services, the subscription and business
+  number, what your customers are told, and a technician's own schedule.
 - **Commands:** `/ondimi-pros:setup`, `/ondimi-pros:today`,
-  `/ondimi-pros:book`, `/ondimi-pros:needs-office`.
+  `/ondimi-pros:book`, `/ondimi-pros:needs-office`,
+  `/ondimi-pros:account`.
 
 ## Data and privacy
 
@@ -90,6 +102,15 @@ python ../ondimi-pros-chatgpt/scripts/check_skills.py skills commands
 diff -r skills ../ondimi-pros-chatgpt/skills
 claude plugin validate .
 ```
+
+## Changes
+
+- **1.1.0** (2 December 2026): for the six new onDimi Pros tools. The team
+  skill now covers licenses and certification; a new services skill adds,
+  changes and removes services; a new billing-and-number skill and the
+  `/ondimi-pros:account` command check the subscription and the business
+  number, read only. Nothing that costs money can be done from Claude.
+- **1.0.0**: first release.
 
 ## Support
 
