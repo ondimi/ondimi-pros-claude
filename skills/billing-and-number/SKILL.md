@@ -25,10 +25,11 @@ number.
    - Otherwise say `name` and `state` in plain words: free (in the free
      months), active, ending (it was cancelled and stops on `ends_on`),
      past_due (the last payment did not go through), paused or canceled.
-   - In the free months, say the last free day from `free_until` with its
-     weekday and how many days are left (`free_days_left`). Say the date
-     of the next charge from `next_charge_on` when there is one, with no
-     amount.
+   - In the free months, say the date they end from `free_ends_on` (the
+     first charge date) with its weekday, and how many days are left
+     (`free_days_left`). `free_ends_on` is null unless the state is free.
+     Say the date of the next charge from `next_charge_on` when there is
+     one, with no amount.
    - Say whether a card is on file (`card_on_file`) and how many
      technicians are used out of how many allowed (`technicians`: `used`
      and `max`).
@@ -40,7 +41,10 @@ number.
 2. **The business number.** Call `business_number` (no arguments). Say the
    `status` in plain words:
    - ready: the number is `number`, and customers get texts and calls from
-     it.
+     it. On every phone call, onDimi's assistant says at the start that it
+     is the AI assistant for the business and that the call may be
+     transcribed. When it calls a customer, it first asks for them by name,
+     then says it.
    - setting_up: onDimi is still getting `number` ready. Texts can't go out
      yet; there is nothing to do but wait.
    - failed: setting the number up did not finish. The owner can try again

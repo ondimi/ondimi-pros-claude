@@ -2,7 +2,7 @@
   "name": "ondimi-pros",
   "displayName": "onDimi Pros",
   "version": "1.1.0",
-  "description": "Run your home-service office from Claude: see today's schedule, book, move and cancel appointments, look up customers, work the Needs office list, keep your services, team licenses and what your customers are told up to date, and check your subscription and business number, through onDimi Pros.",
+  "description": "Run your home-service office from Claude: see today's schedule, book, move and cancel appointments, look up customers, work the Needs office list, keep your services, team licenses and what your customers are told up to date, and check your subscription and business number, through onDimi Pros. onDimi contacts only the customers saved in your own business. On every phone call, onDimi's assistant says at the start that it is the AI assistant for your business and that the call may be transcribed.",
   "author": {
     "name": "onDimi",
     "email": "support@ondimi.com",

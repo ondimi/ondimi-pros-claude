@@ -44,17 +44,19 @@ office can both keep licenses and certification up to date.
 6. **Who is certified.** Call `certification` (no arguments). It returns
    `jobs_need_certified_technician` (on or off), `for_services` (the
    services it covers; an empty list means every job), the business's
-   `services`, and `members`, each with `name`, `email`, `role`,
-   `certified`, `license_number`, `license_expires_on` and
-   `license_expired`. Say who is certified, and name any license that has
-   expired or expires within a month.
-7. **Update someone's license.** Find the person by name in the list from
-   step 6 and say the name and email back. Read back what will be saved (certified
-   yes or no, the license number, the expiry date with its weekday) and get
-   a yes. Then `certification_manage` with `action=member`, the `email`,
-   and only what changes: `certified`, `license_number` or
-   `license_expires_on` (YYYY-MM-DD). Empty text clears a license number
-   or an expiry date.
+   `services`, and `members`, each with `name`, `role`, `certified`,
+   `license_number`, `license_expires_on` and `license_expired`. Only the
+   owner sees team emails: for the owner each member also has `email`.
+   Say who is certified, and name any license that has expired or expires
+   within a month.
+7. **Update someone's license.** Find the person in the list from step 6
+   and say their name back exactly as listed. Read back what will be saved
+   (certified yes or no, the license number, the expiry date with its
+   weekday) and get a yes. Then `certification_manage` with `action=member`,
+   `name` (the name exactly as the list shows it) and only what changes:
+   `certified`, `license_number` or `license_expires_on` (YYYY-MM-DD). Empty
+   text clears a license number or an expiry date. A license number has
+   only letters, digits, spaces and - / . # in it.
 8. **Jobs that need a certified technician.** Read back the setting as it
    will be ("Installs and Repairs need a certified technician") and get a
    yes, then `certification_manage` with `action=jobs_rule`, `required`
@@ -78,9 +80,12 @@ office can both keep licenses and certification up to date.
   and the technicians offered to customers stay as they are. Do not tell
   the user that it keeps anyone off a job. A service that is not on the
   services list is refused: show the list and ask. `person_not_found`
-  means no one on the team has that email; `email_needed` means a license
-  change needs the person's email. A date not written YYYY-MM-DD is
-  refused (`bad_date`).
+  means no one on the team has that name; the message lists the names.
+  `member_needed` means the change needs the person's `name`.
+  `name_ambiguous` means two team members share that name: only the owner
+  can make the change, with the person's `email` in place of `name`.
+  `email_lookup_not_allowed` means an office user gave an email: use the
+  name. A date not written YYYY-MM-DD is refused (`bad_date`).
 - **A technician with jobs on the calendar.** Before removing one, show what
   they are assigned with the `schedule` skill (the `technician` filter), so
   the owner can reassign first.

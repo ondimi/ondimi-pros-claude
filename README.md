@@ -35,6 +35,15 @@ appointments at a customer's home.
 - A technician: "What's my day look like?", "Add a note to the Garcia job",
   "I'm done at the Johnsons".
 
+## Phone calls say who is calling
+
+onDimi contacts only the customers saved in your own business, each about
+their own appointment, and only in the ways that customer allows (text,
+email or phone call). On every phone call, onDimi's assistant says at the
+start that it is the AI assistant for your business and that the call may be
+transcribed. When it calls a customer, it first asks for them by name, then
+says it.
+
 ## Getting started
 
 1. Add the plugin, then connect **onDimi Pros** from the plugin's Connectors
@@ -110,6 +119,10 @@ claude plugin validate .
   changes and removes services; a new billing-and-number skill and the
   `/ondimi-pros:account` command check the subscription and the business
   number, read only. Nothing that costs money can be done from Claude.
+  A team member's license is changed by their name as the certification
+  list shows it (only the owner sees team emails), and the README, the
+  plugin description and the skills that cover calls say how a phone call
+  opens.
 - **1.0.0**: first release.
 
 ## Support
